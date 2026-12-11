@@ -1,6 +1,6 @@
 # Spin-the-wheel dress-up: the idea
 
-A storybook game for one player on a computer. A pink-and-blue wheel with a spinning arrow decides the colors of two girls' hair, clothes, pants and shoes as they get ready for a royal ball.
+A storybook game for one player on a computer. A pink-and-blue wheel with a spinning arrow decides the colors of two girls' hair, gown top, gown skirt and high heels as they get ready for a royal ball.
 
 ## Scenes
 
