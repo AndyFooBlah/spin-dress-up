@@ -18,6 +18,7 @@ A storybook game for one player on a computer. A pink-and-blue wheel with a spin
 ## Decided
 
 - One player; only pink and blue on the wheel; the girls simply win at the ball; played on a computer.
+- The girls are Ruby (the first girl, with the more ragged clothes) and Maya.
 
 ## Not doing yet
 
@@ -27,4 +28,4 @@ A storybook game for one player on a computer. A pink-and-blue wheel with a spin
 
 ## Open
 
-- What the girls look like and what their names are (the title page lets the player name them for now).
+- What the girls look like.

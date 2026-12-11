@@ -43,9 +43,6 @@ button:disabled{opacity:.55;cursor:default;transform:none}
 button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 .rps{display:flex;align-items:center;gap:8px}
 .rps svg{width:30px;height:30px}
-.names{display:flex;gap:12px;flex-wrap:wrap}
-.names label{display:flex;flex-direction:column;font:500 14px Fredoka,system-ui,sans-serif;color:var(--soft)}
-.names input{font:800 17px Nunito,system-ui,sans-serif;color:var(--ink);width:150px;min-height:44px;border:3px solid var(--ink);border-radius:12px;padding:4px 10px;background:#fff}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font:500 14px Fredoka,system-ui,sans-serif;border:2px solid var(--ink);border-radius:99px;padding:3px 10px 3px 6px;display:flex;align-items:center;gap:6px;background:#fff}
 .chip i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:repeating-linear-gradient(45deg,#d9cfc4 0 3px,#fff 3px 6px)}
@@ -55,7 +52,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-o
 @keyframes twinkle{50%{opacity:.25}}
 .tw{animation:twinkle 1.6s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.cf,.tw{animation:none}}
-@media(max-width:600px){.wrap{--w:100%;padding-top:10px}.story{padding:12px}#ctl{width:100%;justify-content:stretch}#ctl>button{flex:1}.names input{width:100%}.names label{flex:1}}
+@media(max-width:600px){.wrap{--w:100%;padding-top:10px}.story{padding:12px}#ctl{width:100%;justify-content:stretch}#ctl>button{flex:1}}
 </style>
 </head>
 <body>
@@ -74,10 +71,11 @@ const PIECES=[['hair','hair'],['top','clothes'],['pants','pants'],['shoes','shoe
 const RAG=[{hair:'#6b4a2e',top:'#9a8c78',pants:'#6d675e',shoes:'#4f3e30'},{hair:'#2b1d16',top:'#a7998a',pants:'#7a7268',shoes:'#5a4a3c'}];
 const LOOK=[{skin:'#f2c4a0',style:'pony'},{skin:'#a86b48',style:'puffs'}];
 const INK='#3a2340',OL=`stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
-const fresh=()=>({p:0,k:0,names:['Ruby','Maya'],c:[{},{}],pick:null,ang:0,spinning:false,last:null});
+const NAMES=['Ruby','Maya'];
+const fresh=()=>({p:0,k:0,c:[{},{}],pick:null,ang:0,spinning:false,last:null});
 let S=fresh();
 const $=id=>document.getElementById(id);
-const nm=i=>(S.names[i]||'').trim()||['Ruby','Maya'][i];
+const nm=i=>NAMES[i];
 const col=(i,pc)=>S.c[i][pc]?COL[S.c[i][pc]]:RAG[i][pc];
 const rag=(i,pc)=>!S.c[i][pc];
 
@@ -182,8 +180,8 @@ function dress(i){
   return {svg,lines:[{text,ctl:btn,chips:i}]};
 }
 const SC=[
-  ()=>({svg:`<rect width="400" height="500" fill="#ffd0e3"/><rect x="400" width="400" height="500" fill="#cfe3ff"/>`+[0,1,2,3,4,5,6,7].map(k=>star(60+k*97,50+(k%2)*30,10,'#fff','tw')).join('')+girl(0,150,450,1.35,'happy')+girl(1,650,450,1.35,'happy')+wheel(400,250,120,-20),
-    lines:[{text:'Name the two girls, then press Start. The first girl has the more ragged clothes.',ctl:'names'}]}),
+  ()=>({svg:`<rect width="400" height="500" fill="#ffd0e3"/><rect x="400" width="400" height="500" fill="#cfe3ff"/>`+[0,1,2,3,4,5,6,7].map(k=>star(60+k*97,50+(k%2)*30,10,'#fff','tw')).join('')+girl(0,150,440,1.3,'happy')+girl(1,650,440,1.3,'happy')+wheel(400,250,120,-20)+NAMES.map((n,i)=>`<text x="${150+i*500}" y="484" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="32" fill="${INK}">${n}</text>`).join(''),
+    lines:[{text:'Meet Ruby and Maya! Press Start to begin their story.',ctl:'start'}]}),
   ()=>({svg:restaurant()+girl(0,220,440,1.05,'happy')+girl(1,560,440,1.05,'happy')+waiter(700,450,1.05,S.k?'point':'look'),
     lines:[{text:`One day, ${A()} and ${B()} were having lunch at a restaurant.`},{who:'The waiter',text:'"You girls need better things to wear!"'}]}),
   ()=>({svg:street(S.k>0)+girl(0,110+S.k*240,470,.95,'happy')+girl(1,210+S.k*240,470,.95,'happy'),
@@ -225,16 +223,14 @@ function render(){
   const c=$('ctl');c.innerHTML='';
   if(L.chips!==undefined)c.insertAdjacentHTML('beforeend',chips(L.chips));
   const mk=(label,cls,on,dis)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;b.disabled=!!dis;if(on)b.addEventListener('click',on);c.appendChild(b);return b;};
-  if(L.ctl==='names'){c.insertAdjacentHTML('beforeend',`<div class="names"><label for="n0">First girl<input id="n0" maxlength="14" autocomplete="off"></label><label for="n1">Second girl<input id="n1" maxlength="14" autocomplete="off"></label></div>`);
-    [0,1].forEach(i=>{const el=$('n'+i);el.value=S.names[i];el.addEventListener('input',()=>{S.names[i]=el.value;});});
-    mk('Start','',()=>go());}
+  if(L.ctl==='start')mk('Start','',()=>go());
   else if(L.ctl==='rps'){Object.keys(BEATS).forEach((t,k)=>{const b=mk('',['','b','w'][k],()=>{S.pick=t;go();});b.innerHTML=`<span class="rps">${ICON[t].replace(/#fff/g,k===2?INK:'#fff')}${t[0].toUpperCase()+t.slice(1)}</span>`;});}
-  else if(L.ctl==='end')mk('Play again','',()=>{const n=S.names;S=fresh();S.names=n;S.p=1;render();});
+  else if(L.ctl==='end')mk('Play again','',()=>{S=fresh();S.p=1;render();});
   else if(Array.isArray(L.ctl))L.ctl.forEach(x=>mk(x.label,x.cls,x.on,x.dis));
   else mk('Next','',()=>go());
 }
 function start(data){
-  if(data&&typeof data==='object'&&Number.isInteger(data.p)&&data.p>=0&&data.p<SC.length){S=Object.assign(fresh(),data,{spinning:false});}
+  if(data&&typeof data==='object'&&Number.isInteger(data.p)&&data.p>=0&&data.p<SC.length){S=Object.assign(fresh(),data,{spinning:false});delete S.names;}
   render();
 }
 window.claude?.hot?.snapshot?.(()=>({...S,spinning:false}));
