@@ -7,7 +7,7 @@ A storybook game for one player on a computer. A pink-and-blue wheel with a spin
 1. The restaurant: the waiter says the girls need better things to wear.
 2. The search: they look in many places and find the wheel with the arrow.
 3. Rock-paper-scissors: the girl with the more ragged clothes wins.
-4. Fitting room, first girl: four spins (hair, gown top, gown skirt, shoes).
+4. Fitting room, first girl: four spins (hair, gown top, gown skirt, high heels).
 5. The show: she comes out, and the other girl is jealous.
 6. Fitting room, second girl: four more spins.
 7. Compliments: they like each other's clothes.
@@ -20,6 +20,7 @@ A storybook game for one player on a computer. A pink-and-blue wheel with a spin
 - One player; only pink and blue on the wheel; the girls simply win at the ball; played on a computer.
 - The girls are Ruby (the first girl, with the more ragged clothes) and Maya.
 - The new clothes are gowns. The clothes spin colors the gown top and the pants spin colors the gown skirt, so there are still four spins.
+- The new shoes are high heels; the ragged starting shoes stay as they were.
 
 ## Not doing yet
 

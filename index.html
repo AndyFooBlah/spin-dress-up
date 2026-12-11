@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spin-the-wheel dress-up</title>
-<meta name="claude:search" content="A storybook dress-up game for children. Two girls need better clothes, and a pink-and-blue wheel with a spinning arrow decides the color of each girl's hair, gown top, gown skirt and shoes before they go to a royal ball. It is a picture book you click through, with a rock-paper-scissors turn, a fitting room spinner and a trophy at the end.">
+<meta name="claude:search" content="A storybook dress-up game for children. Two girls need better clothes, and a pink-and-blue wheel with a spinning arrow decides the color of each girl's hair, gown top, gown skirt and high heels before they go to a royal ball. It is a picture book you click through, with a rock-paper-scissors turn, a fitting room spinner and a trophy at the end.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff5fa2' stroke='%233a2340' stroke-width='4'/%3E%3Cpath d='M32 2a30 30 0 0 1 0 60z' fill='%233b8cff'/%3E%3Ccircle cx='32' cy='32' r='30' fill='none' stroke='%233a2340' stroke-width='4'/%3E%3Cpath d='M32 8 22 36h20z' fill='%23fff' stroke='%233a2340' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='36' r='6' fill='%23ffd23f' stroke='%233a2340' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffd23f'/%3E%3Ccircle cx='32' cy='32' r='26' fill='%23ff5fa2'/%3E%3Cpath d='M32 6a26 26 0 0 1 0 52z' fill='%233b8cff'/%3E%3Cpath d='M32 11 24 35h16z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,7 +67,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-o
 <script>
 {
 const COL={pink:'#ff5fa2',blue:'#3b8cff'};
-const PIECES=[['hair','hair'],['top','gown top'],['pants','gown skirt'],['shoes','shoes']];
+const PIECES=[['hair','hair'],['top','gown top'],['pants','gown skirt'],['shoes','high heels']];
 const RAG=[{hair:'#6b4a2e',top:'#9a8c78',pants:'#6d675e',shoes:'#4f3e30'},{hair:'#2b1d16',top:'#a7998a',pants:'#7a7268',shoes:'#5a4a3c'}];
 const LOOK=[{skin:'#f2c4a0',style:'pony'},{skin:'#a86b48',style:'puffs'}];
 const INK='#3a2340',OL=`stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
@@ -90,7 +90,8 @@ function girl(i,x,y,s,mood){
   if(rag(i,'pants'))o+=`<path d="M-24,-96 L-23,-14 L-5,-14 L-1,-66 L1,-66 L5,-14 L23,-14 L24,-96Z" fill="${p}" ${OL}/>`;
   else o+=`<path d="M-24,-106 Q-42,-62 -70,-18 Q-58,-4 -46,-12 Q-34,-2 -22,-12 Q-11,-2 0,-12 Q11,-2 22,-12 Q34,-2 46,-12 Q58,-4 70,-18 Q42,-62 24,-106Z" fill="${p}" ${OL}/><path d="M-26,-80 Q-38,-52 -50,-28 M10,-90 Q16,-56 22,-30" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".45"/><path d="M-60,-24 Q-46,-30 -34,-22 Q-22,-30 -10,-22 Q0,-30 10,-22 Q22,-30 34,-22 Q46,-30 60,-24" fill="none" ${OL} stroke-width="2"/>`;
   if(rag(i,'pants'))o+=`<rect x="-20" y="-50" width="11" height="11" fill="#c9a46a" ${OL} stroke-dasharray="3 3"/><path d="M-23,-14 l4,-6 l4,6 l4,-6 l4,6 M5,-14 l4,-6 l4,6 l4,-6 l5,6" fill="none" ${OL}/>`;
-  o+=`<ellipse cx="-15" cy="-7" rx="16" ry="8" fill="${sh}" ${OL}/><ellipse cx="15" cy="-7" rx="16" ry="8" fill="${sh}" ${OL}/>`;
+  if(rag(i,'shoes'))o+=`<ellipse cx="-15" cy="-7" rx="16" ry="8" fill="${sh}" ${OL}/><ellipse cx="15" cy="-7" rx="16" ry="8" fill="${sh}" ${OL}/>`;
+  else{const hl=`<path d="M-34,-4 Q-34,-12 -22,-13 Q-12,-14 -6,-17 L-2,-17 L-2,-1 L-5,-1 L-6,-9 Q-14,-6 -20,-1 L-31,-1 Q-34,-1 -34,-4Z" fill="${sh}" ${OL}/><circle cx="-25" cy="-10" r="3" fill="#fff" ${OL} stroke-width="1.5"/>`;o+=`<g transform="translate(-4 0) scale(1.35)">${hl}</g><g transform="translate(4 0) scale(-1.35 1.35)">${hl}</g>`;}
   if(rag(i,'shoes'))o+=`<path d="M-26,-6 l5,3 M24,-6 l-5,3" ${OL}/>`;
   // arms
   const ac=rag(i,'top')?t:sk;
@@ -179,7 +180,7 @@ function dress(i){
   let text,btn;
   if(S.spinning){text='Spinning...';btn=[{label:'Spinning',dis:true}];}
   else if(todo<0){text=(L?`${L.color==='pink'?'Pink':'Blue'}! Her ${L.what} are ${L.color} now. `:'')+`All done! ${nm(i)} looks wonderful.`;btn=[{label:'Come out!',on:()=>go()}];}
-  else{const what=PIECES[todo][1];text=(L?`${L.color==='pink'?'Pink':'Blue'}! Her ${L.what} ${L.what==='shoes'?'are':'is'} ${L.color} now. `:`${nm(i)} went into the fitting room. `)+`Spin the wheel for her ${what}!`;btn=[{label:`Spin for her ${what}`,cls:todo%2?'b':'',on:()=>spin(i,todo)}];}
+  else{const what=PIECES[todo][1];text=(L?`${L.color==='pink'?'Pink':'Blue'}! Her ${L.what} ${L.what==='high heels'?'are':'is'} ${L.color} now. `:`${nm(i)} went into the fitting room. `)+`Spin the wheel for her ${what}!`;btn=[{label:`Spin for her ${what}`,cls:todo%2?'b':'',on:()=>spin(i,todo)}];}
   return {svg,lines:[{text,ctl:btn,chips:i}]};
 }
 const SC=[
